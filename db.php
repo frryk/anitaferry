@@ -1,10 +1,11 @@
 <?php
-define('DB_PATH', __DIR__ . '/database.db');
+define('DB_PATH', __DIR__ . '/assets/db/database.db');
 define('UPLOAD_DIR', __DIR__ . '/assets/images/uploads/');
 
 function getDB(): PDO {
     static $db = null;
     if ($db === null) {
+        if (!file_exists(dirname(DB_PATH))) mkdir(dirname(DB_PATH), 0777, true);
         if (!file_exists(UPLOAD_DIR)) mkdir(UPLOAD_DIR, 0777, true);
         $db = new PDO('sqlite:' . DB_PATH);
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
